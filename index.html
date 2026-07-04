@@ -4,14 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hugo Mulligan — Fin SDR Application</title>
-<!-- ═══════════════════════════════════════════════════════════
-  TO FINISH:
-  1. Replace LOOM_ID below with the ID from your Loom share link
-     (loom.com/share/THIS_PART -> becomes loom.com/embed/THIS_PART).
-  2. Put Hugo_Mulligan_Fin_SDR_CV.pdf in the same folder as this file.
-  3. Host free on GitHub Pages: new public repo -> upload index.html +
-     the PDF -> Settings -> Pages -> deploy from main.
-═══════════════════════════════════════════════════════════ -->
+<meta name="description" content="Seven years of commission-proven customer-facing work. Builds with AI daily. Applying to be Fin's next SDR in Dublin.">
+<!-- Link preview (Open Graph + Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hugo Mulligan — Fin SDR Application">
+<meta property="og:description" content="Seven years of commission-proven customer-facing work. Builds with AI daily. 2 minutes on why I want this job more than anyone else applying.">
+<meta property="og:url" content="https://hugomulligan145-jpg.github.io/FIN/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hugo Mulligan — Fin SDR Application">
+<meta name="twitter:description" content="Commission-proven seller. Builds with AI daily. Applying to be Fin's next SDR in Dublin.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👋</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#faf9f7; --ink:#0d0d12; --muted:#5f5f6b; --line:#e6e4df;
@@ -19,14 +24,17 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter','Segoe UI',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
   .wrap{max-width:860px;margin:0 auto;padding:0 22px}
   section{padding:64px 0}
-  h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.025em;margin-bottom:20px}
   .kicker{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
   /* hero */
   header{padding:88px 0 44px;text-align:center}
-  header h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  header h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.08}
   header h1 .accent{color:var(--accent)}
   header .sub{font-size:1.2rem;color:var(--muted);margin:20px auto 8px;max-width:600px}
   header .loc{color:var(--muted);font-size:.92rem}
@@ -36,36 +44,44 @@
   .video-cap{text-align:center;color:var(--muted);font-size:.92rem;margin-top:14px}
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px;text-align:center}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px;text-align:center;transition:transform .2s ease,box-shadow .2s ease}
+  .stat:hover{transform:translateY(-4px);box-shadow:0 14px 34px -20px rgba(13,13,18,.3)}
   .stat .n{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
   .stat .l{font-size:.84rem;color:var(--muted);margin-top:6px}
-  /* why */
+  /* cards */
   .why{display:grid;gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -20px rgba(13,13,18,.25)}
   .card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
   .card p{color:var(--muted);font-size:.97rem}
   /* chat */
   .chat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px -28px rgba(13,13,18,.25)}
   .chat-head{padding:15px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-  .dot{width:9px;height:9px;border-radius:50%;background:#20c05c}
+  .dot{width:9px;height:9px;border-radius:50%;background:#20c05c;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(32,192,92,.4)}50%{box-shadow:0 0 0 6px rgba(32,192,92,0)}}
   .chat-head span{font-size:.92rem;color:var(--muted)}
   .chat-body{padding:22px;min-height:170px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
   .msg{max-width:85%;padding:12px 17px;border-radius:16px;font-size:.96rem;animation:pop .25s ease}
   .msg.q{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:5px}
   .msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+  .typing{align-self:flex-start;display:flex;gap:4px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
   @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 22px;border-top:1px solid var(--line)}
-  .chip{background:var(--accent-soft);border:1px solid transparent;color:var(--accent);border-radius:999px;padding:9px 16px;font-size:.87rem;font-weight:600;cursor:pointer;transition:.15s}
+  .chip{background:var(--accent-soft);border:1px solid transparent;color:var(--accent);border-radius:999px;padding:9px 16px;font-size:.87rem;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit}
   .chip:hover{background:var(--accent);color:#fff}
   .chip:disabled{opacity:.35;cursor:default}
   /* cv */
   .cv-grid{display:grid;gap:12px}
-  .cv-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px}
+  .cv-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;transition:transform .2s ease,box-shadow .2s ease}
+  .cv-item:hover{transform:translateY(-3px);box-shadow:0 14px 34px -20px rgba(13,13,18,.25)}
   .cv-item .role{font-weight:700}
   .cv-item .meta{color:var(--muted);font-size:.85rem;margin-bottom:8px}
   .cv-item p{color:var(--muted);font-size:.94rem}
-  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:15px 30px;border-radius:999px;font-weight:600;margin-top:22px;transition:.15s}
-  .btn:hover{background:var(--accent)}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:15px 30px;border-radius:999px;font-weight:600;margin-top:22px;transition:.2s}
+  .btn:hover{background:var(--accent);transform:translateY(-2px)}
   footer{padding:56px 0 72px;text-align:center;border-top:1px solid var(--line)}
   footer h2{margin-bottom:12px}
   footer a{color:var(--accent);text-decoration:none;font-weight:600}
@@ -86,11 +102,11 @@
   <div class="video-box">
     <iframe src="https://www.loom.com/embed/aa67ecfaf4114f9e9955fe14ba211040" title="Why I want to join Fin" allowfullscreen></iframe>
   </div>
-  <p class="video-cap">90 seconds on why I want this job more than anyone else applying.</p>
+  <p class="video-cap">Two minutes on why I want this job more than anyone else applying.</p>
 </div>
 
 <section>
-  <div class="wrap">
+  <div class="wrap reveal">
     <span class="kicker">The numbers</span>
     <h2>Proof, not adjectives</h2>
     <div class="stats">
@@ -103,7 +119,7 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap reveal">
     <span class="kicker">Why Fin</span>
     <h2>I'm not applying to "a sales job"</h2>
     <div class="why">
@@ -115,7 +131,7 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap reveal">
     <span class="kicker">Ask me anything</span>
     <h2>An agent about the applicant</h2>
     <div class="chat">
@@ -129,7 +145,7 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap reveal">
     <span class="kicker">Experience</span>
     <h2>CV at a glance</h2>
     <div class="cv-grid">
@@ -154,31 +170,43 @@
 <script>
 const qa = [
   ["Why Fin and not another tech company?",
-   "Because Fin isn't bolting AI onto software, the AI IS the company — one agent, 76% resolution, paid only on outcomes. I've followed this space daily for years and built my own (much worse) agent. Fin is the one I actually believe in, which matters when you're the first voice a prospect hears."],
+   "Because Fin isn't bolting AI onto software, the AI IS the company — they built their own models, one agent, 76% resolution, paid only on outcomes. And honestly? Irish founders becoming the best in the world at this is genuinely inspiring to me. I talk about AI so much I've converted half my friends to using these tools. Getting paid to have that conversation all day is the dream."],
   ["Have you actually sold anything?",
    "Every job I've had was selling in some form: highest-grossing server on commission (24.5% avg tips), 75+ brand activations opening 50–100 cold conversations a shift, and €14.5k raised solo through cold asks for charity. What I haven't done yet is high-volume outbound over phone and email — that's exactly what I want Fin's ramp to teach me."],
   ["What have you built with AI?",
    "A voice agent (Make + Claude + Vapi) that qualifies leads and books meetings end to end. An AI ticketing platform at Sartorius that auto-triages ~80% of a shared inbox. An Obsidian second brain run by Claude. And this page. None of it perfect — all of it real and shipped."],
+  ["What are you like outside of work?",
+   "Sports of all kinds — playing or watching, if it's on I'm interested. Rugby's the deepest one (4x Leinster Cup, coached kids at Lansdowne FC), and I ran the Dublin Marathon for ARC. Beyond that: time with family and friends, staying fit in an increasingly digital world, and an unhealthy number of AI podcasts on every walk — keeping up with how fast this is changing business and society without letting it overwhelm me."],
+  ["Where does the sales instinct come from?",
+   "I grew up in a family of entrepreneurs on both sides — the family business was a Dublin pub, so I was reading customers before I knew it was a skill. Every friend, manager and family member has told me the same thing for years: you should be in sales. This is me finally listening."],
   ["Aren't you a finance guy?",
    "I'm a people guy doing finance. But two years inside a €3B company reviewing €500k–€7M deals taught me how enterprise buying actually works: legal, tax, credit, procurement, the lot. Most SDRs learn that the hard way. I'm arriving with it."],
+  ["What's your honest weakness?",
+   "I haven't done high-volume phone outbound yet — no point pretending otherwise. What I do have is years of proof I can open cold conversations face to face, and I know the fastest way to close that gap is a structured ramp with a genuinely high bar. That's a big part of why I'm choosing Fin over somewhere comfortable."],
   ["Why should we bet on you?",
    "Because I'm the overlap of two things you can't train: someone who genuinely loves this product category, and someone commission-proven at connecting with strangers. Everything else — Outreach, Gong, cadences — is coachable, and I'm coachable. Plus I moved countries three times for work already; I'll move home for this."]
 ];
 const body = document.getElementById("chatBody");
 const chips = document.getElementById("chips");
-qa.forEach(([q,a],i)=>{
+qa.forEach(([q,a])=>{
   const c = document.createElement("button");
   c.className = "chip"; c.textContent = q;
   c.onclick = ()=>{
     c.disabled = true;
     const mq = document.createElement("div"); mq.className="msg q"; mq.textContent=q; body.appendChild(mq);
+    const t = document.createElement("div"); t.className="typing"; t.innerHTML="<i></i><i></i><i></i>";
+    setTimeout(()=>{ body.appendChild(t); t.scrollIntoView({behavior:"smooth",block:"nearest"}); },350);
     setTimeout(()=>{
+      t.remove();
       const ma = document.createElement("div"); ma.className="msg a"; ma.textContent=a; body.appendChild(ma);
       ma.scrollIntoView({behavior:"smooth",block:"nearest"});
-    },450);
+    },1100);
   };
   chips.appendChild(c);
 });
+/* reveal on scroll */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
