@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugo Mulligan — Fin SDR Application</title>
+<!-- ═══════════════════════════════════════════════════════════
+  TO FINISH:
+  1. Replace LOOM_ID below with the ID from your Loom share link
+     (loom.com/share/THIS_PART -> becomes loom.com/embed/THIS_PART).
+  2. Put Hugo_Mulligan_Fin_SDR_CV.pdf in the same folder as this file.
+  3. Host free on GitHub Pages: new public repo -> upload index.html +
+     the PDF -> Settings -> Pages -> deploy from main.
+═══════════════════════════════════════════════════════════ -->
+<style>
+  :root{
+    --bg:#faf9f7; --ink:#0d0d12; --muted:#5f5f6b; --line:#e6e4df;
+    --card:#ffffff; --accent:#0057ff; --accent-soft:#eef3ff; --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+  .kicker{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+  /* hero */
+  header{padding:88px 0 44px;text-align:center}
+  header h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  header h1 .accent{color:var(--accent)}
+  header .sub{font-size:1.2rem;color:var(--muted);margin:20px auto 8px;max-width:600px}
+  header .loc{color:var(--muted);font-size:.92rem}
+  /* video */
+  .video-box{position:relative;padding-top:56.25%;border-radius:var(--radius);overflow:hidden;background:#0d0d12;box-shadow:0 24px 60px -24px rgba(13,13,18,.35)}
+  .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-cap{text-align:center;color:var(--muted);font-size:.92rem;margin-top:14px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px;text-align:center}
+  .stat .n{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+  .stat .l{font-size:.84rem;color:var(--muted);margin-top:6px}
+  /* why */
+  .why{display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+  .card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+  /* chat */
+  .chat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px -28px rgba(13,13,18,.25)}
+  .chat-head{padding:15px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#20c05c}
+  .chat-head span{font-size:.92rem;color:var(--muted)}
+  .chat-body{padding:22px;min-height:170px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+  .msg{max-width:85%;padding:12px 17px;border-radius:16px;font-size:.96rem;animation:pop .25s ease}
+  .msg.q{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:5px}
+  .msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 22px;border-top:1px solid var(--line)}
+  .chip{background:var(--accent-soft);border:1px solid transparent;color:var(--accent);border-radius:999px;padding:9px 16px;font-size:.87rem;font-weight:600;cursor:pointer;transition:.15s}
+  .chip:hover{background:var(--accent);color:#fff}
+  .chip:disabled{opacity:.35;cursor:default}
+  /* cv */
+  .cv-grid{display:grid;gap:12px}
+  .cv-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px}
+  .cv-item .role{font-weight:700}
+  .cv-item .meta{color:var(--muted);font-size:.85rem;margin-bottom:8px}
+  .cv-item p{color:var(--muted);font-size:.94rem}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:15px 30px;border-radius:999px;font-weight:600;margin-top:22px;transition:.15s}
+  .btn:hover{background:var(--accent)}
+  footer{padding:56px 0 72px;text-align:center;border-top:1px solid var(--line)}
+  footer h2{margin-bottom:12px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  .note{font-size:.82rem;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Hi Fin, I'm <span class="accent">Hugo Mulligan</span></h1>
+    <p class="sub">Seven years of commission-proven, customer-facing work. Builds with AI daily. Applying to be your next SDR in Dublin.</p>
+    <p class="loc">Dublin, Ireland · Irish citizen, relocating back from Germany</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="video-box">
+    <iframe src="https://www.loom.com/embed/aa67ecfaf4114f9e9955fe14ba211040" title="Why I want to join Fin" allowfullscreen></iframe>
+  </div>
+  <p class="video-cap">90 seconds on why I want this job more than anyone else applying.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">The numbers</span>
+    <h2>Proof, not adjectives</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">€7M</div><div class="l">largest deal reviewed &amp; unblocked at Sartorius</div></div>
+      <div class="stat"><div class="n">24.5%</div><div class="l">avg tips as highest-grossing server, commission-driven US restaurant</div></div>
+      <div class="stat"><div class="n">75+</div><div class="l">live brand activations (Jameson, Peroni), 50–100 cold conversations a shift</div></div>
+      <div class="stat"><div class="n">€14.5k</div><div class="l">raised solo through cold outreach, Dublin Marathon for ARC</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Why Fin</span>
+    <h2>I'm not applying to "a sales job"</h2>
+    <div class="why">
+      <div class="card"><h3>I've tried to build what you build</h3><p>A year ago I built a voice agent with Make, Claude and Vapi that qualifies leads and books meetings end to end. It was scrappy. It taught me exactly how hard it is to make an AI agent genuinely resolve things — which is why Fin's 76% resolution rate across 8,000+ customers isn't marketing to me. It's the moat.</p></div>
+      <div class="card"><h3>One agent. Paid on outcomes.</h3><p>One Customer Agent across service, sales and commerce, priced per resolution: you only get paid when it works. As a seller, that's the easiest value proposition in the world to stand behind honestly.</p></div>
+      <div class="card"><h3>Your values read like what I've been looking for</h3><p>Incredibly High Standards. Impatience. Resilience. Customer Obsessed. I'm leaving a comfortable job in Germany precisely because the bar around me is low. I want the opposite problem.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Ask me anything</span>
+    <h2>An agent about the applicant</h2>
+    <div class="chat">
+      <div class="chat-head"><div class="dot"></div><span>Hugo · usually replies instantly</span></div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg a">Hi! I'm the closest thing Hugo could build to Fin for a job application. Pick a question below.</div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Experience</span>
+    <h2>CV at a glance</h2>
+    <div class="cv-grid">
+      <div class="cv-item"><div class="role">Finance Specialist, Centre of Excellence — Sartorius</div><div class="meta">Guxhagen, Germany · Apr 2026 – Present · €3B+ listed biotech</div><p>Review 15–20 engineered-to-order quotes weekly, most above €500k. Push back on sales reps over payment terms and coach them on what will pass — most recently guiding a €7M deal back within standards so it could close.</p></div>
+      <div class="cv-item"><div class="role">Finance &amp; Controlling Intern — Sartorius</div><div class="meta">New York, USA · Mar 2025 – Dec 2025</div><p>Proposed and built an AI ticketing platform auto-triaging ~80% of a 20–60-email/day inbox; pitched it to stakeholders and won buy-in. Helped move €150M of disputed invoices from Excel into SAP ACM.</p></div>
+      <div class="cv-item"><div class="role">Brand Ambassador &amp; Account Rep — MOTEL Agency</div><div class="meta">Dublin · Sept 2023 – Mar 2025</div><p>75+ activations for Jameson, Peroni and others. 50–100 cold conversations a shift: open, qualify, adapt, repeat.</p></div>
+      <div class="cv-item"><div class="role">Server — The Breakers on the Ocean</div><div class="meta">New Jersey, USA · Summer 2023</div><p>Highest-grossing server of the summer on commission; 24.5% average tips through reading customers and upselling.</p></div>
+      <div class="cv-item"><div class="role">Bar &amp; Restaurant Supervisor — Mulligans of Sandymount</div><div class="meta">Dublin · 2018 – 2023 · family business</div><p>Managed a 10-person team, hired and trained new starters, ran €50k+ weekly cash flow with zero-variance reconciliation.</p></div>
+    </div>
+    <div style="text-align:center"><a class="btn" href="Hugo_Mulligan_Fin_SDR_CV.pdf" download>Download full CV (PDF)</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Give me 15 minutes.</h2>
+    <p><a href="mailto:hugomulligan145@gmail.com">hugomulligan145@gmail.com</a> · <a href="tel:+353834279141">+353 83 427 9141</a> · <a href="https://linkedin.com/in/hugo-mulligan" target="_blank">LinkedIn</a></p>
+    <p class="note">Built by Hugo with Claude — because applying to an AI company with a plain PDF felt wrong.</p>
+  </div>
+</footer>
+
+<script>
+const qa = [
+  ["Why Fin and not another tech company?",
+   "Because Fin isn't bolting AI onto software, the AI IS the company — one agent, 76% resolution, paid only on outcomes. I've followed this space daily for years and built my own (much worse) agent. Fin is the one I actually believe in, which matters when you're the first voice a prospect hears."],
+  ["Have you actually sold anything?",
+   "Every job I've had was selling in some form: highest-grossing server on commission (24.5% avg tips), 75+ brand activations opening 50–100 cold conversations a shift, and €14.5k raised solo through cold asks for charity. What I haven't done yet is high-volume outbound over phone and email — that's exactly what I want Fin's ramp to teach me."],
+  ["What have you built with AI?",
+   "A voice agent (Make + Claude + Vapi) that qualifies leads and books meetings end to end. An AI ticketing platform at Sartorius that auto-triages ~80% of a shared inbox. An Obsidian second brain run by Claude. And this page. None of it perfect — all of it real and shipped."],
+  ["Aren't you a finance guy?",
+   "I'm a people guy doing finance. But two years inside a €3B company reviewing €500k–€7M deals taught me how enterprise buying actually works: legal, tax, credit, procurement, the lot. Most SDRs learn that the hard way. I'm arriving with it."],
+  ["Why should we bet on you?",
+   "Because I'm the overlap of two things you can't train: someone who genuinely loves this product category, and someone commission-proven at connecting with strangers. Everything else — Outreach, Gong, cadences — is coachable, and I'm coachable. Plus I moved countries three times for work already; I'll move home for this."]
+];
+const body = document.getElementById("chatBody");
+const chips = document.getElementById("chips");
+qa.forEach(([q,a],i)=>{
+  const c = document.createElement("button");
+  c.className = "chip"; c.textContent = q;
+  c.onclick = ()=>{
+    c.disabled = true;
+    const mq = document.createElement("div"); mq.className="msg q"; mq.textContent=q; body.appendChild(mq);
+    setTimeout(()=>{
+      const ma = document.createElement("div"); ma.className="msg a"; ma.textContent=a; body.appendChild(ma);
+      ma.scrollIntoView({behavior:"smooth",block:"nearest"});
+    },450);
+  };
+  chips.appendChild(c);
+});
+</script>
+</body>
+</html>
